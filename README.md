@@ -39,4 +39,11 @@ Unlike traditional dashboards that just show history, **Kumo acts as a guard dog
    npm run dev
 4. Open http://localhost:3000 to view the dashboard
 
+---
+
+## 🔗 Project Links
+
+Looking for the Backend API logic?  
+👉 **[View Backend Repository (Kumo Engine)](https://github.com/hitanshu04/kumo-finops-engine)**
+
 Built with ❤️ by Hitanshu Kumar Singh
