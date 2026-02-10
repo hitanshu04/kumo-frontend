@@ -1,6 +1,6 @@
 # ☁️ Kumo FinOps Engine - Frontend
 
-![Kumo Dashboard Banner](LINK_TO_DASHBOARD_SCREENSHOT_HERE)
+![Kumo Dashboard Banner] <img width="1903" height="785" alt="Screenshot 2026-02-10 174901" src="https://github.com/user-attachments/assets/6d0a73e2-cda9-4c01-9ac9-348dc271fac2" />
 
 > _Real-time anomaly detection dashboard visualizing cloud costs._
 
