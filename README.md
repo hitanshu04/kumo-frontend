@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ☁️ Kumo FinOps Engine - Frontend
 
-## Getting Started
+![Kumo Dashboard Banner](LINK_TO_DASHBOARD_SCREENSHOT_HERE)
 
-First, run the development server:
+> _Real-time anomaly detection dashboard visualizing cloud costs._
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### 🚀 Live Demo: https://kumo-frontend.vercel.app
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## 💡 What is Kumo?
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Kumo is a **Real-time Cloud Cost Anomaly Detection Platform**. It helps DevOps teams and CFOs detect accidental spending spikes or potential billing fraud on AWS/Azure instantly.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Unlike traditional dashboards that just show history, **Kumo acts as a guard dog**, analyzing every transaction in real-time using statistical algorithms and alerting admins via Slack immediately.
 
-## Learn More
+## 🔥 Key Features
 
-To learn more about Next.js, take a look at the following resources:
+- **📊 Real-time Visualization:** Built with **Next.js** and **Recharts** to visualize spending vs. average baseline.
+- **🚨 Instant Anomaly Detection:** Frontend communicates with a Python/FastAPI engine to flag outliers (Z-Score Logic).
+- **🔔 Slack Integration:** Triggers automated alerts to the admin workspace when a threshold is breached.
+- **🎨 Glassmorphism UI:** Modern, responsive, and intuitive interface designed for engineers.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 🛠️ Tech Stack
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Framework:** Next.js 14 (App Router)
+- **Styling:** Tailwind CSS (Glassmorphism effects)
+- **Charts:** Recharts
+- **Icons:** Lucide-React
+- **Deployment:** Vercel (Edge Network)
 
-## Deploy on Vercel
+## ⚡ Getting Started locally
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Clone the repository:
+   ```bash
+   git clone (https://github.com/hitanshu04/kumo-frontend.git)
+   ```
+2. Install dependencies:
+   npm install
+3. Run the development server:
+   npm run dev
+4. Open http://localhost:3000 to view the dashboard
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Built with ❤️ by Hitanshu Kumar Singh
