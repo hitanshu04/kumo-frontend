@@ -1,65 +1,125 @@
-import Image from "next/image";
+"use client";
+
+import { useState } from "react";
+import { AlertTriangle, CheckCircle, Cloud, DollarSign, Activity } from "lucide-react";
 
 export default function Home() {
+  const [service, setService] = useState("AWS EC2");
+  const [amount, setAmount] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [result, setResult] = useState<any>(null);
+
+  //Live Backend URL
+  const BACKEND_URL = "https://kumo-finops-engine.onrender.com"; 
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoading(true);
+    setResult(null);
+
+    try {
+      const res = await fetch(`${BACKEND_URL}/ingest`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          service: service,
+          amount: parseFloat(amount),
+        }),
+      });
+
+      const data = await res.json();
+      setResult(data);
+    } catch (error) {
+      console.error("Error:", error);
+      alert("Connection Failed: The backend server is waking up. Please wait 30 seconds and try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="min-h-screen bg-zinc-950 text-white flex flex-col items-center justify-center p-4 font-sans">
+      
+      {/* Header */}
+      <div className="text-center mb-10 space-y-2">
+        <div className="flex items-center justify-center gap-2 text-blue-500 mb-4">
+          <Cloud size={50} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <h1 className="text-4xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">
+          Kumo FinOps Engine
+        </h1>
+        <p className="text-zinc-400">Real-time Cloud Cost Anomaly Detection</p>
+      </div>
+
+      {/* Card */}
+      <div className="w-full max-w-md bg-zinc-900 border border-zinc-800 rounded-2xl p-8 shadow-2xl shadow-blue-900/10">
+        
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-zinc-300">Service Provider</label>
+            <select 
+              value={service}
+              onChange={(e) => setService(e.target.value)}
+              className="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-3 text-white focus:ring-2 focus:ring-blue-500 outline-none transition"
+            >
+              <option>AWS EC2</option>
+              <option>AWS RDS</option>
+              <option>Google Cloud Storage</option>
+              <option>Azure VM</option>
+            </select>
+          </div>
+
+          <div className="space-y-2">
+            <label className="text-sm font-medium text-zinc-300">Cost Amount ($)</label>
+            <div className="relative">
+              <DollarSign className="absolute left-3 top-3 text-zinc-500" size={18} />
+              <input
+                type="number"
+                value={amount}
+                onChange={(e) => setAmount(e.target.value)}
+                placeholder="0.00"
+                className="w-full bg-zinc-950 border border-zinc-700 rounded-lg p-3 pl-10 text-white focus:ring-2 focus:ring-blue-500 outline-none transition"
+                required
+              />
+            </div>
+          </div>
+
+          <button
+            type="submit"
+            disabled={loading}
+            className={`w-full py-3 rounded-lg font-bold text-lg transition-all flex items-center justify-center gap-2
+              ${loading 
+                ? "bg-zinc-700 cursor-not-allowed" 
+                : "bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 shadow-lg shadow-blue-500/20"
+              }`}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            {loading ? <Activity className="animate-spin" /> : "Analyze Cost"}
+          </button>
+        </form>
+
+        {/* Result */}
+        {result && (
+          <div className={`mt-8 p-4 rounded-xl border animate-in fade-in slide-in-from-bottom-4
+            ${result.is_anomaly 
+              ? "bg-red-500/10 border-red-500/50 text-red-200" 
+              : "bg-green-500/10 border-green-500/50 text-green-200"
+            }`}
           >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <div className="flex items-center gap-3 mb-2">
+              {result.is_anomaly ? <AlertTriangle className="text-red-500"/> : <CheckCircle className="text-green-500"/>}
+              <h3 className="font-bold text-lg">
+                {result.is_anomaly ? "ANOMALY DETECTED!" : "Cost is Normal"}
+              </h3>
+            </div>
+            
+            <div className="text-sm opacity-80 space-y-1 ml-9">
+              <p>Service: <span className="font-mono">{result.service}</span></p>
+              <p>Amount: <span className="font-mono">${result.amount}</span></p>
+              <p>Status: <span className="font-mono">{result.is_anomaly ? "Review Required" : "Approved"}</span></p>
+            </div>
+          </div>
+        )}
+      </div>
+    </main>
   );
 }
